@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Jalankan PerpusKu (http://localhost:8080)",
+      "type": "shell",
+      "command": "php spark serve --port 8080",
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "DB: migrate:refresh",
+      "type": "shell",
+      "command": "php spark migrate:refresh -f",
+      "problemMatcher": []
+    },
+    {
+      "label": "DB: seed data contoh",
+      "type": "shell",
+      "command": "php spark db:seed InitialSeeder",
+      "problemMatcher": []
+    },
+    {
+      "label": "DB: reset (refresh + seed)",
+      "dependsOn": ["DB: migrate:refresh", "DB: seed data contoh"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    }
+  ]
+}
